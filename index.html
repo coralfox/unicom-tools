@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unicom-tools · 脚本导航</title>
+<meta name="description" content="联通党校、在线考试、自取取数,水滴,CDAS等系统的浏览器用户脚本合集：联通网上学院刷课、联通考试助手等。">
+
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --fg: #1b1f24;
+    --muted: #626b76;
+    --line: #e2e5ea;
+    --accent: #1f6feb;
+    --accent-soft: #eaf1fe;
+    --warn: #b45309;
+    --warn-soft: #fdf3e3;
+    --ok: #15803d;
+    --ok-soft: #e9f7ef;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216;
+      --card: #171b21;
+      --fg: #e6e9ee;
+      --muted: #9aa4b2;
+      --line: #262c35;
+      --accent: #6ea8ff;
+      --accent-soft: #17233a;
+      --warn: #f0b578;
+      --warn-soft: #2a2116;
+      --ok: #6ee7a0;
+      --ok-soft: #14261c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    padding: 56px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -0.5px;
+  }
+  .sub { color: var(--muted); max-width: 62ch; margin: 0 0 18px; white-space: pre-line; }
+  .repo-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .repo-links a {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    color: var(--fg);
+  }
+  .repo-links a:hover { border-color: var(--accent); text-decoration: none; }
+
+  section { padding: 34px 0; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin: 0 0 18px; font-weight: 600; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .16s ease, border-color .16s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .card h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.2px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+  .card ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .card ul li { margin-bottom: 3px; }
+  .card .note { margin: 12px 0 0; font-size: 13px; color: var(--warn); }
+  .card .meta { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); opacity: .8; }
+  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    font-size: 14px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    background: transparent;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn.primary:hover { filter: brightness(1.06); color: #fff; }
+  .btn.disabled { color: var(--muted); border-style: dashed; pointer-events: none; }
+
+  .notice {
+    background: var(--warn-soft);
+    border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+    color: var(--warn);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 14.5px;
+  }
+  .notice strong { font-weight: 700; }
+
+  ol.steps { margin: 0; padding-left: 20px; color: var(--muted); }
+  ol.steps li { margin-bottom: 8px; }
+  ol.steps b { color: var(--fg); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    padding: 26px 0 60px;
+  }
+  footer .build { margin: 12px 0 0; font-size: 12.5px; opacity: .65; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>unicom-tools 脚本导航</h1>
+    <p class="sub">联通党校、在线考试、自取取数,水滴,CDAS等系统上用的一些浏览器用户脚本。每个脚本独立安装、独立更新，
+本页可以直接部署成静态站。</p>
+    <div class="repo-links">
+      <a href="https://github.com/coralfox/unicom-tools">GitHub 主仓库</a>
+      <a href="https://gitee.com/coralfox/unicom-tools">Gitee 镜像</a>
+      <a href="README.md">完整说明 README</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>脚本</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>联通网上学院 · 刷课程可倍速</h3>
+        <div class="chips">
+          <span class="chip">开发版 3.9</span>
+          <span class="chip">稳定版 2.48</span>
+          <span class="chip ok">在线安装</span>
+        </div>
+        <ul>
+          <li>直接调站内接口交学习时长，不用真把视频播完</li>
+          <li>三种模式：非并发 / 并发 / 激进</li>
+          <li>自动跟翻页，「全部学习」一键刷完整个专栏</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://gitee.com/coralfox/unicom-tools/raw/main/%E8%81%94%E9%80%9A%E7%BD%91%E4%B8%8A%E5%AD%A6%E9%99%A2/unicom-course.user.js" target="_blank" rel="noopener">安装脚本</a>
+          <a class="btn" href="https://gitee.com/coralfox/unicom-tools/raw/main/%E8%81%94%E9%80%9A%E7%BD%91%E4%B8%8A%E5%AD%A6%E9%99%A2/unicom-course.user.sub.js" target="_blank" rel="noopener">订阅更新</a>
+          <a class="btn" href="https://coralfox.lanzouo.com/b0uktcq7a" target="_blank" rel="noopener">图文教程</a>
+        </div>
+        <p class="meta">最后更新 2026-11-23 · 57 个文件 · 23.7 MB</p>
+      </article>
+
+      <article class="card">
+        <h3>联通考试助手</h3>
+        <div class="chips">
+          <span class="chip">5.11</span>
+          <span class="chip warn">本地导入</span>
+        </div>
+        <ul>
+          <li>解除防作弊：切窗口、全屏、右键复制都不再受限</li>
+          <li>AI 一键答题：Agnes / DeepSeek / 千问 / GLM / Kimi</li>
+          <li>可带本地题库，答案标注在题目旁，可选自动点选</li>
+        </ul>
+        <div class="actions">
+          <span class="btn disabled">无在线地址</span>
+          <a class="btn" href="%E8%80%83%E8%AF%95%E7%AD%94%E9%A2%98%E5%8A%A9%E6%89%8B/%E8%81%94%E9%80%9A%E8%80%83%E8%AF%95%E5%8A%A9%E6%89%8B.user.js">本地脚本</a>
+          <a class="btn" href="%E8%80%83%E8%AF%95%E7%AD%94%E9%A2%98%E5%8A%A9%E6%89%8B/%E8%81%94%E9%80%9A%E8%80%83%E8%AF%95%E5%8A%A9%E6%89%8B%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B.html">图文教程</a>
+        </div>
+        <p class="meta">最后更新 2026-11-23 · 48 个文件 · 6.7 MB</p>
+      </article>
+
+      <article class="card">
+        <h3>联通客服自动转单助手</h3>
+        <div class="chips">
+          <span class="chip">2.3</span>
+          <span class="chip ok">在线安装</span>
+        </div>
+        <ul>
+          <li>自动登录联通客服热线系统</li>
+          <li>支持Cookie隔离、湖北分公司自动选择、验证码本地OCR识别、多账号轮询</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://gitee.com/coralfox/unicom-tools/raw/main/%E5%AE%A2%E6%9C%8D%E8%87%AA%E5%8A%A8%E8%BD%AC%E5%8D%95/%E8%81%94%E9%80%9A%E5%AE%A2%E6%9C%8D%E8%87%AA%E5%8A%A8%E8%BD%AC%E5%8D%95%E5%8A%A9%E6%89%8B.js" target="_blank" rel="noopener">安装脚本</a>
+        </div>
+        <p class="meta">最后更新 2026-08-14 · 1 个文件 · 0.1 MB</p>
+      </article>
+
+      <article class="card">
+        <h3>通通惠答自动化助手</h3>
+        <div class="chips">
+          <span class="chip">4.6</span>
+          <span class="chip ok">在线安装</span>
+        </div>
+        <ul>
+          <li>定时自动执行通通惠答对话循环</li>
+          <li>含配置面板、进度追踪、保活机制</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://gitee.com/coralfox/unicom-tools/raw/main/%E9%80%9A%E9%80%9A%E6%83%A0%E7%AD%94/%E9%80%9A%E9%80%9A%E6%83%A0%E7%AD%94%E8%87%AA%E5%8A%A8%E5%8C%96%E5%8A%A9%E6%89%8B.js" target="_blank" rel="noopener">安装脚本</a>
+        </div>
+        <p class="meta">最后更新 2026-08-10 · 1 个文件 · 0.1 MB</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>安装</h2>
+    <ol class="steps">
+      <li><b>装扩展</b>：推荐 <a href="https://scriptcat.org">脚本猫</a>，国内可直接访问；Tampermonkey 连不上商店就用离线 <code>.crx</code> 拖进扩展页（带「开发者模式」）。</li>
+      <li><b>装脚本</b>：网上学院点卡片上的「安装脚本」或「订阅更新」；考试助手只能把 <code>.user.js</code> 拖进扩展管理面板本地导入。</li>
+      <li><b>只启用一个扩展</b>：脚本猫和 Tampermonkey 同时开会注入两次，出现重复面板。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>在线地址</h2>
+    <table>
+      <thead>
+        <tr><th>用途</th><th>地址</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>网上学院脚本直链</td><td><a href="https://gitee.com/coralfox/unicom-tools/raw/main/%E8%81%94%E9%80%9A%E7%BD%91%E4%B8%8A%E5%AD%A6%E9%99%A2/unicom-course.user.js">gitee raw · unicom-course.user.js</a></td></tr>
+        <tr><td>网上学院订阅</td><td><a href="https://gitee.com/coralfox/unicom-tools/raw/main/%E8%81%94%E9%80%9A%E7%BD%91%E4%B8%8A%E5%AD%A6%E9%99%A2/unicom-course.user.sub.js">gitee raw · unicom-course.user.sub.js</a></td></tr>
+        <tr><td>网上学院上游页</td><td><a href="https://greasyfork.org/scripts/475725">Greasy Fork 475725</a> ｜ <a href="https://scriptcat.org/zh-CN/script-show-page/8899">脚本猫 8899</a></td></tr>
+        <tr><td>网上学院图文教程</td><td><a href="https://coralfox.lanzouo.com/b0uktcq7a">蓝奏云</a>，密码 <code>1234</code></td></tr>
+        <tr><td>考试助手</td><td>无在线地址，仅本地导入（旧直链已 404）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="notice"><strong>注意：</strong>gitee raw 会 302 到 <code>raw.giteeusercontent.com</code>，内容缓存约 60 秒，改完不会立刻生效；考试助手不在 Gitee 仓库里，脚本头部也不带 <code>@updateURL</code>，不会自动更新，这是有意为之。</div>
+  </section>
+
+  <footer>
+    只为省下无效挂机与翻资料的时间，请勿用于恶意刷课或作弊。 · <a href="https://github.com/coralfox/unicom-tools">GitHub</a> · <a href="https://gitee.com/coralfox/unicom-tools">Gitee</a>
+    <p class="build">生成于 2026-12-07 16:00 · site/gen.js</p>
+  </footer>
+</div>
+
+</body>
+</html>
