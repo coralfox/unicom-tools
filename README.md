@@ -24,15 +24,16 @@
 
 | 优先级 | 渠道 | 联通网上学院 | 智慧法治平台 |
 | --- | --- | --- | --- |
-| 1 | Gitee 直链 | [v3.9](https://gitee.com/coralfox/unicom-tools/raw/main/联通网上学院/unicom-course.user.js) | [2026-12-08.3](https://gitee.com/coralfox/unicom-tools/raw/main/智慧法治平台/联通内网-智慧法制平台.js) |
+| 1 | Gitee 直链 | [v3.9](https://gitee.com/coralfox/unicom-tools/raw/main/联通网上学院/unicom-course.user.js) | [2026-12-08.3](https://gitee.com/coralfox/unicom-tools/raw/main/智慧法治平台/联通内网-智慧法治平台.user.js) |
 | 2 | 脚本猫 | [8899](https://scriptcat.org/zh-CN/script-show-page/8899)（上游稳定版） | — |
 | 3 | Greasy Fork | [475725](https://greasyfork.org/scripts/475725)（上游稳定版） | [532019](https://greasyfork.org/scripts/532019) |
-| 4 | GitHub（备选） | [raw](https://raw.githubusercontent.com/coralfox/unicom-tools/main/联通网上学院/unicom-course.user.js) | [raw](https://raw.githubusercontent.com/coralfox/unicom-tools/main/智慧法治平台/联通内网-智慧法制平台.js) |
+| 4 | GitHub（备选） | [raw](https://raw.githubusercontent.com/coralfox/unicom-tools/main/联通网上学院/unicom-course.user.js) | [raw](https://raw.githubusercontent.com/coralfox/unicom-tools/main/智慧法治平台/联通内网-智慧法治平台.user.js) |
 
 补充：
 
 - **订阅**：网上学院的 [unicom-course.user.sub.js](https://gitee.com/coralfox/unicom-tools/raw/main/联通网上学院/unicom-course.user.sub.js) 装一次就跟着 Gitee 更新，优先级等同 Gitee 渠道。
 - **Gitee raw 会 302 到 `raw.giteeusercontent.com`**，内容缓存约 60 秒，改完不会立刻生效；GitHub raw 在国内经常拉不动，所以排最后当备选。
+- **Gitee raw 有防盗链**：在 GitHub / Gitee 网页里直接点 raw 链接，会带着来源域名过去，被拦成 `{"code":"40310014","msg":"invalid Referer header"}`。复制链接新开标签页就行；导航页已经设了 `<meta name="referrer" content="no-referrer">`，从那儿点不会触发。
 - **脚本猫 8899 / Greasy Fork 475725 是上游版本**（ZouYs 那条线，稳定版 2.48），不是本仓库的 3.9 开发版；要 3.9 只能走 Gitee 或 GitHub。
 - **图文教程**：仓库里 `联通网上学院挂课(插件脚本).html` 会被一起部署，页面上直接可看；另有一份蓝奏云副本 <https://coralfox.lanzouo.com/b0uktcq7a> 密码 `1234`。
 
@@ -100,9 +101,9 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `联通内网-智慧法制平台.js` | 主脚本（版本号是日期式，当前 `2026-12-08.3`），仓库里保留原始文件名 |
+| `联通内网-智慧法治平台.user.js` | 主脚本，版本号是日期式（当前 `2026-12-08.3`） |
 
-> 文件名写的是「法制」，脚本 `@name` 和平台本身叫「法治」，同一个东西，别被绕到。装脚本建议直接走 Greasy Fork 页面：那边的产物带更新地址，仓库里这份是留档。
+> 文件名带 `.user.js`，扩展才认得出这是可安装的脚本（`.js` 结尾只会显示成一段代码）。从导航页点，或把 raw 链接粘到地址栏新开——别在 GitHub / Gitee 网页里直接点，会被 Gitee 的防盗链拦掉。
 
 ## 其它两个脚本（作废）
 
