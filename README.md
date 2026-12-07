@@ -8,30 +8,35 @@
 
 | 子项目 | 用途 | 当前版本 | 在线发布 |
 | --- | --- | --- | --- |
-| [联通网上学院](./联通网上学院/) | 联通网上学院「主题专栏」自动刷课，支持倍速时长提交 | 开发版 3.9 / 稳定版 2.48 | ✅ Gitee 直链 |
-| [考试答题助手](./考试答题助手/) | 在线考试页解除防作弊限制 + AI 一键答题 | 5.11 | ❌ 仅本地分发 |
-| [智慧法治平台](./智慧法治平台/) | 联通智慧法治平台自动阅读刷积分，面板可配目标分与间隔 | 2026-12-08.3 | ✅ Greasy Fork |
-| [客服自动转单](./客服自动转单/) | 客服热线系统自动登录、多账号轮询、验证码本地识别 | 2.3 | ❌ 仅仓库源码 |
-| [通通惠答](./通通惠答/) | 通通惠答对话循环自动化，含配置面板与保活 | 4.6 | ❌ 仅仓库源码 |
+| [联通网上学院](./联通网上学院/) | 联通网上学院「主题专栏」自动刷课，支持倍速时长提交 | 开发版 3.9 / 稳定版 2.48 | Gitee / 脚本猫 / Greasy Fork / GitHub |
+| [考试答题助手](./考试答题助手/) | 在线考试页解除防作弊限制 + AI 一键答题 | 5.11 | 加密分发（问答解锁） |
+| [智慧法治平台](./智慧法治平台/) | 联通智慧法治平台自动阅读刷积分，面板可配目标分与间隔 | 2026-12-08.3 | Gitee / Greasy Fork / GitHub |
+| [客服自动转单](./客服自动转单/)（作废） | 客服热线系统自动登录、多账号轮询、验证码本地识别 | 2.3 | ❌ 仅仓库源码 |
+| [通通惠答](./通通惠答/)（作废） | 通通惠答对话循环自动化，含配置面板与保活 | 4.6 | ❌ 仅仓库源码 |
 
 > `联通网上学院/` 与 `考试答题助手/` 在本机是指向工作目录的软链接（分别指向 `E:\云\工作JS\Projects\联通网上学院` 和 `E:\云\工作JS\Projects\联通考试助手`）。仓库实际跟踪的是链接背后那些实体文件的内容，克隆下来是普通目录，不影响使用。
 
-## 在线地址
+## 安装渠道
 
-以下地址 2026-11-23 实测可用（`gitee raw` 会 302 到 `raw.giteeusercontent.com`，属正常；内容缓存约 60 秒，改完不会立刻生效）。
+站点部署在 Cloudflare Pages（域名待定），页面上**只给在线安装入口**，不提供「下载到本地再导入」——仓库里的文件不是分发介质。
 
-| 用途 | 地址 | 状态 |
-| --- | --- | --- |
-| 网上学院 · 脚本直链（v3.9） | <https://gitee.com/coralfox/unicom-tools/raw/main/联通网上学院/unicom-course.user.js> | ✅ HTTP 200 |
-| 网上学院 · 一键订阅 | <https://gitee.com/coralfox/unicom-tools/raw/main/联通网上学院/unicom-course.user.sub.js> | ✅ 订阅后自动跟随更新 |
-| 网上学院 · 上游脚本页 | <https://greasyfork.org/scripts/475725> | 上游原版（海外线路） |
-| 网上学院 · 脚本猫页 | <https://scriptcat.org/zh-CN/script-show-page/8899> | 上游原版，国内可直连 |
-| 网上学院 · 图文教程（网盘） | <https://coralfox.lanzouo.com/b0uktcq7a> 密码 `1234` | 蓝奏云 |
-| 法治平台 · 脚本页 | <https://greasyfork.org/scripts/532019> | 上游发布页（easterNday / coralfox），脚本自带更新地址 |
-| 本仓库 · GitHub 主仓库 | <https://github.com/coralfox/unicom-tools> | 主仓库 |
-| 本仓库 · Gitee 镜像 | <https://gitee.com/coralfox/unicom-tools> | 国内镜像 |
+渠道优先级固定为 **Gitee → 脚本猫 → Greasy Fork → GitHub（备选）**，每个脚本只列它真有的渠道：
 
-**考试助手目前没有在线安装地址**：它不在 Gitee 仓库里（`.gitignore` 忽略了 `考试答题助手/`），旧的两条 `raw/main/考试答题助手/…` 链接已经 404。开发版脚本头部也刻意不带 `@updateURL` / `@downloadURL`，改动通过本地 `sctl` 推到浏览器验证后再回写。所以它只能从本仓库或项目目录**本地导入 `.user.js`**，不会自动更新——这是有意为之，不是配置遗漏。
+| 优先级 | 渠道 | 联通网上学院 | 智慧法治平台 |
+| --- | --- | --- | --- |
+| 1 | Gitee 直链 | [v3.9](https://gitee.com/coralfox/unicom-tools/raw/main/联通网上学院/unicom-course.user.js) | [2026-12-08.3](https://gitee.com/coralfox/unicom-tools/raw/main/智慧法治平台/联通内网-智慧法制平台.js) |
+| 2 | 脚本猫 | [8899](https://scriptcat.org/zh-CN/script-show-page/8899)（上游稳定版） | — |
+| 3 | Greasy Fork | [475725](https://greasyfork.org/scripts/475725)（上游稳定版） | [532019](https://greasyfork.org/scripts/532019) |
+| 4 | GitHub（备选） | [raw](https://raw.githubusercontent.com/coralfox/unicom-tools/main/联通网上学院/unicom-course.user.js) | [raw](https://raw.githubusercontent.com/coralfox/unicom-tools/main/智慧法治平台/联通内网-智慧法制平台.js) |
+
+补充：
+
+- **订阅**：网上学院的 [unicom-course.user.sub.js](https://gitee.com/coralfox/unicom-tools/raw/main/联通网上学院/unicom-course.user.sub.js) 装一次就跟着 Gitee 更新，优先级等同 Gitee 渠道。
+- **Gitee raw 会 302 到 `raw.giteeusercontent.com`**，内容缓存约 60 秒，改完不会立刻生效；GitHub raw 在国内经常拉不动，所以排最后当备选。
+- **脚本猫 8899 / Greasy Fork 475725 是上游版本**（ZouYs 那条线，稳定版 2.48），不是本仓库的 3.9 开发版；要 3.9 只能走 Gitee 或 GitHub。
+- **图文教程**：仓库里 `联通网上学院挂课(插件脚本).html` 会被一起部署，页面上直接可看；另有一份蓝奏云副本 <https://coralfox.lanzouo.com/b0uktcq7a> 密码 `1234`。
+
+**考试助手没有在线安装地址**：它没进仓库（`.gitignore` 忽略 `考试答题助手/`），旧的两条 `raw/main/考试答题助手/…` 已 404，脚本头部也刻意不带 `@updateURL`。所以它走加密分发，见 [加密分发](./docs/加密分发方案.md)。
 
 ## 联通网上学院
 
@@ -80,7 +85,7 @@
 | `README.md` | 项目说明（功能、支持的接口、常见问题、隐私与免责） |
 | `tutorial-assets/` | 教程里用到的配图 |
 
-安装方式只有一种：本地导入。把 `联通考试助手.user.js` 拖进扩展的管理面板，或在扩展里「导入文件」选中它。脚本不会联网检查更新。
+安装方式：**没有公开安装地址**，走加密分发——导航页点「回答问题获取」，在 [解锁页](./联通考试助手/) 输入答案，本地解开安装包。脚本头部不带 `@updateURL` / `@downloadURL`，装好之后不会自动更新，得回来重新解一次。原理与备选方案见 [加密分发](./docs/加密分发方案.md)。
 
 ## 智慧法治平台
 
@@ -99,9 +104,9 @@
 
 > 文件名写的是「法制」，脚本 `@name` 和平台本身叫「法治」，同一个东西，别被绕到。装脚本建议直接走 Greasy Fork 页面：那边的产物带更新地址，仓库里这份是留档。
 
-## 其它两个脚本
+## 其它两个脚本（作废）
 
-这两个是内部系统用的工具，只在源码层面留在仓库里，没有打包、没有发布页，也不建议对外分发。
+这两个是内部系统用的工具，已经标为作废，只在源码层面留在仓库里，没有打包、没有发布页，也不建议对外分发。
 
 | 项目 | 说明 |
 | --- | --- |
@@ -132,18 +137,20 @@ Windows 上也可以直接**双击 `site\gen.cmd`**。注意**不要双击 `site
 | 文件 | 作用 |
 | --- | --- |
 | `site/gen.js` | 扫描 + 渲染：读每个脚本头部（`@name` `@version` `@match` `@grant` `@description`）、列文件、算体积和最后修改时间、用 `git ls-files` 判断脚本是否真的在仓库里（决定能不能生成在线直链）、校验订阅文件的 `@scriptUrl` 与在线地址是否一致 |
-| `site/site.config.json` | **只写要覆盖的部分**：标题、副标题、主题色、每张卡片的 `title` / `summary` / `badges` / `actions` / `order` / `hide` / `note`，以及额外的 `sections`（steps / table / notice / html）、页脚。按钮 `href` 支持 `${online}` `${sub}` `${dir}` `${script}` `${tutorial}` 这些占位符，所以加了脚本也不用回来改链接 |
+| `site/site.config.json` | **只写要覆盖的部分**：标题、副标题、主题色、每张卡片的 `title` / `summary` / `badges` / `order` / `hide` / `note`，以及额外的 `sections`（steps / table / notice / html）、页脚。安装按钮不在这里手写：写 `scriptcat: {id}`、`greasyfork: {id}`、`gitee: false`、`github: false` 这类渠道开关，生成器按 `install.order`（Gitee → 脚本猫 → Greasy Fork → GitHub）自动排好 |
 | `site/template.html` | 版式与样式，改配色、加区块动这里，不用碰 JS |
 
-新增一个子项目时，只要目录里有带 `==UserScript==` 头的脚本，再跑一次 `node site/gen.js` 就会自动多出一张卡片；不满意的地方再往 `site.config.json` 里补几行。
+新增一个子项目时，只要目录里有带 `==UserScript==` 头的脚本，再跑一次 `node site/gen.js` 就会自动多出一张卡片：Gitee 渠道按 `git ls-files` 判断（没跟踪就没有这个按钮），Greasy Fork 从脚本头部的 `@updateURL` 自动认出脚本 ID，脚本猫要你在配置里给个 show-page id。
 
 > `README-lite.html` 是用 Typora 从 `README-lite.md` 导出的独立版本，不参与生成，需要时自己重新导出。
+
+生成器和配置只在本机：`site/`、`README-lite.md`、`build-release.js` 都已写进 `.gitignore`，不随仓库发布。仓库里只有生成出来的 `index.html` 和这份 README，所以别人克隆下来看到的是成品，改不了卡片——要加项目就回来跑一次生成器。
 
 ## 仓库说明
 
 - 每个子目录是一个独立小项目，各自带脚本、教程和本地安装资源。
 - 脚本的 `@version` 会随更新变化，上面表格里的版本号与当前文件一致，改动脚本时请同步更新本 README。
-- 发布与打包流程见 [发布与更新规范.md](./发布与更新规范.md)，构建脚本为 `build-release.js`。
+- 发布与打包流程见 [发布与更新规范.md](./发布与更新规范.md)；构建脚本 `build-release.js` 只在本机保留，已从仓库移除。
 - 静态导航页 [index.html](./index.html) 与精简版 [README-lite.md](./README-lite.md) 由 `site/gen.js` 生成，见上一节。
 
 ## 声明

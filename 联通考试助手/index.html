@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>联通考试助手 · 加密获取</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --fg: #1b1f24; --muted: #626b76; --line: #e2e5ea;
+    --accent: #1f6feb; --accent-soft: #eaf1fe; --warn: #b45309; --warn-soft: #fdf3e3;
+    --ok: #15803d; --ok-soft: #e9f7ef; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --card: #171b21; --fg: #e6e9ee; --muted: #9aa4b2; --line: #262c35;
+      --accent: #6ea8ff; --accent-soft: #17233a; --warn: #f0b578; --warn-soft: #2a2116;
+      --ok: #6ee7a0; --ok-soft: #14261c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 72px; }
+  .back { font-size: 14px; color: var(--muted); }
+  h1 { font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -0.5px; margin: 14px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 26px; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px;
+  }
+  .q { font-weight: 600; margin: 0 0 4px; }
+  .q-note { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="text"] {
+    flex: 1 1 240px; min-width: 0; padding: 10px 13px; font-size: 15px;
+    color: var(--fg); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px;
+  }
+  input[type="text"]:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  button {
+    font: inherit; font-size: 14px; padding: 10px 18px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--fg);
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { filter: brightness(1.06); color: #fff; }
+  button:disabled { opacity: .55; cursor: progress; }
+
+  .status { margin-top: 14px; font-size: 14px; min-height: 22px; }
+  .status.err { color: var(--warn); }
+  .status.ok { color: var(--ok); }
+  .status.info { color: var(--muted); }
+
+  .files { margin-top: 8px; display: grid; gap: 10px; }
+  .file {
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .file .name { flex: 1 1 220px; min-width: 0; font-size: 14.5px; }
+  .file .name small { display: block; color: var(--muted); font-size: 12.5px; }
+  .file .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .file button { padding: 6px 12px; font-size: 13px; }
+
+  .tips { margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+  .tips code { background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
+  .banner {
+    background: var(--warn-soft); color: var(--warn); border-radius: 12px;
+    padding: 12px 16px; font-size: 13.5px; margin-top: 14px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 返回脚本导航</a>
+  <h1>联通考试助手 · 加密获取</h1>
+  <p class="lead">
+    这个脚本没有公开下载地址。答对下面的问题就能在本地解开安装包——
+    答案不上传、不记录，解不开就是解不开。
+  </p>
+
+  <div class="panel">
+    <p class="q">这个项目最开始的灵感源头来自哪里？</p>
+    <p class="q-note">答完点解锁，脚本、图文教程、说明会一起解开。</p>
+
+    <div class="row">
+      <input id="answer" type="text" autocomplete="off" placeholder="输入答案" spellcheck="false">
+      <button id="unlock" class="primary">解锁</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div id="files" class="files hidden"></div>
+
+    <div class="tips">
+      解锁后：<code>.user.js</code> 拖进扩展面板安装（或点「复制全文」贴到脚本猫的「添加新脚本」里）；
+      教程是一个自包含的 HTML，下载后双击即可看，图片都在文件里。
+    </div>
+    <div class="banner">
+      脚本头部不带更新地址，装好之后不会自动更新。改了版本会重新加密，回来重新解一次。
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { decryptBundle } from './unlock.js';
+
+  const $ = (id) => document.getElementById(id);
+  const answerEl = $('answer');
+  const unlockBtn = $('unlock');
+  const statusEl = $('status');
+  const filesEl = $('files');
+  const urls = [];
+
+  let bundlePromise = null;
+  let decrypted = null;
+
+  const setStatus = (text, cls) => {
+    statusEl.textContent = text || '';
+    statusEl.className = 'status' + (cls ? ' ' + cls : '');
+  };
+
+  const loadBundle = () => {
+    if (!bundlePromise) {
+      bundlePromise = fetch('./enc/bundle.json', { cache: 'no-cache' }).then((r) => {
+        if (!r.ok) throw new Error('安装包下载失败（HTTP ' + r.status + '）');
+        return r.json();
+      });
+    }
+    return bundlePromise;
+  };
+
+  const fmtSize = (n) => (n > 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+
+  function revokeAll() {
+    while (urls.length) URL.revokeObjectURL(urls.pop());
+  }
+
+  function render(files) {
+    revokeAll();
+    filesEl.innerHTML = '';
+    for (const f of files) {
+      const isJs = f.name.endsWith('.user.js');
+      const isHtml = f.name.endsWith('.html');
+      const blob = new Blob([f.bytes], { type: f.mime });
+      const url = URL.createObjectURL(blob);
+      urls.push(url);
+
+      const row = document.createElement('div');
+      row.className = 'file';
+
+      const name = document.createElement('div');
+      name.className = 'name';
+      name.innerHTML = '<span></span><small></small>';
+      name.querySelector('span').textContent = f.name;
+      name.querySelector('small').textContent = fmtSize(f.size) + (f.ok ? '' : ' · 校验失败，别用');
+
+      const btns = document.createElement('div');
+      btns.className = 'btns';
+
+      if (isJs) {
+        const copy = document.createElement('button');
+        copy.textContent = '复制全文';
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(new TextDecoder().decode(f.bytes));
+            copy.textContent = '已复制';
+            setTimeout(() => (copy.textContent = '复制全文'), 1500);
+          } catch {
+            setStatus('浏览器不允许写剪贴板，改用「下载」。', 'err');
+          }
+        };
+        btns.appendChild(copy);
+      }
+
+      if (isHtml) {
+        const open = document.createElement('button');
+        open.textContent = '打开教程';
+        open.onclick = () => window.open(url, '_blank', 'noopener');
+        btns.appendChild(open);
+      }
+
+      const dl = document.createElement('a');
+      dl.href = url;
+      dl.download = f.name;
+      const b = document.createElement('button');
+      b.textContent = '下载';
+      dl.appendChild(b);
+      btns.appendChild(dl);
+
+      row.appendChild(name);
+      row.appendChild(btns);
+      filesEl.appendChild(row);
+    }
+    filesEl.classList.remove('hidden');
+  }
+
+  async function unlock() {
+    const answer = answerEl.value.trim();
+    if (!answer) {
+      setStatus('先填答案。', 'err');
+      answerEl.focus();
+      return;
+    }
+
+    unlockBtn.disabled = true;
+    setStatus('正在下载安装包…', 'info');
+    try {
+      const bundle = await loadBundle();
+      setStatus('正在解密（PBKDF2 60 万次，可能要一两秒）…', 'info');
+      if (!decrypted) decrypted = await decryptBundle(bundle, answer);
+      render(decrypted);
+      setStatus('解锁成功，下面三个文件都可以下载。', 'ok');
+    } catch (err) {
+      // AES-GCM 认证失败 = 答案不对，不区分具体原因，避免被当成 oracle
+      setStatus('解不开，答案不对。', 'err');
+      decrypted = null;
+      filesEl.classList.add('hidden');
+    } finally {
+      unlockBtn.disabled = false;
+    }
+  }
+
+  unlockBtn.addEventListener('click', unlock);
+  answerEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') unlock();
+  });
+</script>
+</body>
+</html>
