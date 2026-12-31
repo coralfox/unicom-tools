@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         联通网上学院-刷课程，可倍速
 // @namespace    https://gitee.com/coralfox/unicom-tools
-// @version      3.9
+// @version      3.95
 // @description  联通网上学院刷课程视频。仅在“主题专栏”内页与课程播放页生效（/training/pc/ 下），其余页面不注入。[界面整理：紧凑布局一屏放下、直接读取网站分页自动识别当前页、完整/迷你/隐藏三种形态、分区折叠、运行日志默认收起、位置记忆、按钮与参数均有说明] [油猴菜单：显示/隐藏面板、完整/迷你切换、三种刷课模式切换、全部学习、使用说明] [功能整理：默认勾选未学完课程；“全部学习”与“开始刷课”并排，点击先弹确认框；获取课程期间自动禁用按钮避免误操作]
 // @author       ZouYs,coralfox,CountZero
 // @match        https://campus.chinaunicom.cn/training/pc/*
@@ -440,7 +440,10 @@
       miniStatus.title = text;
     }
     pushLog(text, cssColor);
-    readyCheck = !lock;
+    // 就绪状态不在这里改写：日志是“播报”，不是“状态”。
+    // 之前 readyCheck = !lock 会让“获取课程列表失败”这类非 lock 日志把状态点亮，
+    // 于是获取失败后仍能点“开始刷课”。现在改由课程列表真正加载成功后显式赋值。
+    // 参数 lock 保留签名，供调用处说明语义，不再影响 readyCheck。
   }
 
   // 获取课程列表期间把“开始刷课/全部学习”锁住，避免列表未就绪时误操作
@@ -528,8 +531,11 @@
   }
 
   function getToken() {
-    var part = document.cookie.split("token=")[1];
-    return part ? part.split(";")[0] : "";
+    // 用锚定到 cookie 边界的正则取 token：
+    // split("token=")[1] 在存在 refresh_token= / access_token= 时会取到错误的段；
+    // 显式匹配开头或 "; " 之后，才只命中名为 token 的那个键。
+    var m = document.cookie.match(/(?:^|;\s*)token=([^;]*)/);
+    return m ? m[1] : "";
   }
 
   function getColumnIdFromUrl() {
@@ -907,6 +913,8 @@
     }
     cList = v;
     allCount = await statistics();
+    // “全部学习”跳过“更新课程”按钮，必须自己把就绪状态点亮，否则随后的 beginSelected 会被拦下
+    readyCheck = allCount > 0;
     if (allCount === 0) {
       showLog("全部课程都没有可刷章节，请检查专栏ID", "red", false);
       return;
@@ -1174,6 +1182,7 @@
       if (!v || v === 0) return;
       cList = v;
       allCount = await statistics();
+      readyCheck = allCount > 0; // 只有真正拿到可刷章节才算就绪
       if (allCount > 0) {
         showLog("课程信息已获取，可以开始刷课", "green", false);
       } else {
@@ -2448,6 +2457,7 @@
    }
    cList = v;
    allCount = await statistics();
+   readyCheck = allCount > 0; // 列表刷新成功后同步就绪状态
    if (allCount > 0) {
      showLog("课程列表已更新，可以开始刷课", "green", false);
    } else {
@@ -2579,10 +2589,13 @@
       return logFail(error);
     }
   }
+ // 等待指定毫秒数。
+ // 这里不再夹 1000ms 下限：下限由 getSleepMs() 负责（它已经把非法/缺省值归一成 1 秒），
+ // 否则“错峰启动”的 sleep(0)、激进模式算出的 waitMs=0 都会被抬成 1 秒，参数失去意义。
  async function sleep(time) {
-   console.log("睡眠" + time / 1000 + "s");
-   if (time < 1000) time = 1000;
-   return await new Promise((resolve) => setTimeout(resolve, time));
+   time = Number(time) || 0;
+   if (time <= 0) return;
+   return await new Promise(function (resolve) { setTimeout(resolve, time); });
  }
  //
  /**

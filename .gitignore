@@ -4,9 +4,7 @@
 考试答题助手/
 
 # 内网系统工具，全在开发中，只在本机留档，不进公开仓库
-水滴取数增强/
-CDAS取数增强/
-自助取数平台优化助手/
+# （水滴数据库增强、CDAS取数增强、自助取数平台优化助手已对外发布，不在此列）
 
 # 内部分析与方案文档，只在本机，不发布
 docs/
@@ -22,3 +20,18 @@ site/
 build-release.js
 README-lite.md
 README-lite.html
+# 部署脚本：通过 Syncthing 同步到服务器，不进版本控制
+# （.stignore 不排除它，服务器需要拿到 publish.ps1）
+deploy/
+
+# Syncthing 的内部状态目录（存文件夹 ID、版本向量等），不属于项目内容
+.stfolder/
+
+# 手工改版前的临时备份，只在本机留档
+联通网上学院/_backup-*.js
+CDAS取数增强/cdas-plus.user.js
+水滴取数增强/shuidi-plus.user.js
+自助取数平台优化助手/自助取数平台优化助手.user.js
+sync-latest.ps1
+sync-latest.cmd
+.stignore
